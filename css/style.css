@@ -1,0 +1,552 @@
+/* ===== COLORS (taken from the Gemini Haul logo) ===== */
+:root {
+  --cream: #FFF4EA;
+  --coral: #E8857A;
+  --copper: #B9733A;
+  --chocolate: #4A2218;
+}
+
+/* ===== BASIC RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--cream);
+  color: var(--chocolate);
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background-color: var(--cream);
+  border-bottom: 2px solid var(--copper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo img {
+  height: 80px;
+  width: auto;
+  display: block;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--chocolate);
+  font-size: 1.05rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav a:hover {
+  color: var(--coral);
+  border-bottom-color: var(--coral);
+}
+
+/* ===== PHONE SCREENS ===== */
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+}
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #FFF4EA 0%, #FADBD3 100%);
+}
+
+.hero-tag {
+  color: var(--copper);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.2;
+}
+
+.hero-text {
+  max-width: 560px;
+  margin: 0 auto 30px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.2s, background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--coral);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--copper);
+}
+
+.btn-outline {
+  border: 2px solid var(--coral);
+  color: var(--coral);
+}
+
+.btn-outline:hover {
+  background-color: var(--coral);
+  color: white;
+}
+
+.hero-note {
+  margin-top: 28px;
+  font-size: 0.9rem;
+  color: var(--copper);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 60px 16px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
+/* ===== CATEGORIES ===== */
+.categories {
+  padding: 70px 40px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.section-sub {
+  color: var(--copper);
+  margin-bottom: 40px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.category-card {
+  display: block;
+  padding: 36px 20px;
+  background-color: white;
+  border: 2px solid #F5D9CF;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--chocolate);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(185, 115, 58, 0.18);
+  border-color: var(--coral);
+}
+
+.category-icon {
+  display: block;
+  font-size: 2.6rem;
+  margin-bottom: 14px;
+}
+
+.category-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.category-card p {
+  font-size: 0.95rem;
+  color: var(--copper);
+}
+
+@media (max-width: 700px) {
+  .categories {
+    padding: 50px 16px;
+  }
+}
+/* ===== PRODUCTS ===== */
+.products {
+  padding: 70px 40px;
+  text-align: center;
+  background-color: white;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  padding: 10px 22px;
+  border: 2px solid var(--coral);
+  border-radius: 25px;
+  background: transparent;
+  color: var(--coral);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--coral);
+  color: white;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product {
+  background-color: var(--cream);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(74, 34, 24, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(185, 115, 58, 0.22);
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-info h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.btn-small {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .products {
+    padding: 50px 16px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+/* ===== CUSTOM ORDER ===== */
+.custom-order {
+  padding: 70px 40px;
+  text-align: center;
+}
+
+.order-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 30px;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.order-info {
+  background-color: white;
+  border: 2px solid #F5D9CF;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.order-info h3 {
+  color: var(--copper);
+  margin-bottom: 10px;
+}
+
+.order-info ol,
+.order-info ul {
+  margin: 0 0 24px 20px;
+  line-height: 1.8;
+}
+
+.order-form {
+  background-color: white;
+  border: 2px solid #F5D9CF;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.order-form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #F5D9CF;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--cream);
+  color: var(--chocolate);
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.order-form .btn {
+  margin-top: 22px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hidden {
+  display: none;
+}
+
+.form-status {
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .custom-order {
+    padding: 50px 16px;
+  }
+
+  .order-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+// Build the order message and help the customer send it on Instagram
+const messagePreview = document.getElementById("message-preview");
+
+orderForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const data = new FormData(orderForm);
+
+  // 1. Write the message line by line
+  let message = "Hi Gemini Haul! I'd like to place a custom order.\n\n";
+  message += "Name: " + data.get("name") + "\n";
+  message += "Phone: " + data.get("phone") + "\n";
+  if (data.get("instagram")) message += "Instagram: " + data.get("instagram") + "\n";
+  message += "Product: " + data.get("product") + "\n";
+  if (data.get("colour")) message += "Colour: " + data.get("colour") + "\n";
+  if (data.get("scent")) message += "Scent: " + data.get("scent") + "\n";
+  message += "Delivery city: " + data.get("city") + "\n";
+  if (data.get("details")) message += "Details: " + data.get("details") + "\n";
+
+  // 2. Show the message on the page
+  messagePreview.textContent = message;
+  messagePreview.classList.remove("hidden");
+
+  // 3. Try to copy it, then tell the customer what to do next
+  const nextStep =
+    ' Now <a href="' + instagramLink + '" target="_blank" rel="noopener">open our Instagram chat</a>' +
+    " and paste it.";
+
+  navigator.clipboard.writeText(message).then(function () {
+    formStatus.innerHTML = "Your message is copied!" + nextStep;
+  }).catch(function () {
+    formStatus.innerHTML = "Copy the message below." + nextStep;
+  });
+});
+/* ===== SMOOTH SCROLL + MENU OFFSET ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+section,
+footer {
+  scroll-margin-top: 110px;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding: 70px 40px;
+}
+
+.about-wrap {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-wrap img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(74, 34, 24, 0.18);
+  display: block;
+}
+
+.about-text .section-title {
+  text-align: left;
+}
+
+.about-text p {
+  line-height: 1.7;
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+}
+
+  
+
+/* ===== REVIEWS ===== */
+.reviews {
+  padding: 70px 40px;
+  text-align: center;
+  background-color: white;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.review {
+  background-color: var(--cream);
+  border-left: 5px solid var(--coral);
+  border-radius: 14px;
+  padding: 26px;
+  text-align: left;
+}
+
+.review p {
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.review footer {
+  color: var(--copper);
+  font-weight: bold;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background-color: var(--chocolate);
+  color: var(--cream);
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+
+.site-footer h2 {
+  margin-bottom: 10px;
+}
+
+.site-footer .btn {
+  margin: 20px 0;
+}
+
+.footer-note {
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  border-top: 1px solid rgba(255, 244, 234, 0.25);
+  padding-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .about,
+  .reviews {
+    padding: 50px 16px;
+  }
+
+  .about-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .about-text .section-title {
+    text-align: center;
+  }
+}

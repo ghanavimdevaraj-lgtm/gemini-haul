@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Haul | Handmade Candles, Resin & Art</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.jpg" alt="Gemini Haul logo">
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="#products">Products</a>
+      <a href="#custom-order">Custom Order</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <p class="hero-tag">Create · Decorate · Inspire</p>
+    <h1>Handmade with love, made just for you</h1>
+    <p class="hero-text">
+      Candles, resin art, paintings, texture art and concrete jewellery
+      organizers, all handmade by us. Choose your colour, and even your
+      scent for candles.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#products" class="btn btn-primary">Shop Now</a>
+      <a href="#custom-order" class="btn btn-outline">Custom Order</a>
+    </div>
+
+    <p class="hero-note">
+      Delivering in Bangalore and Chikkamagaluru · Shipping via Blue Dart and VRL
+    </p>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories">
+    <h2 class="section-title">What We Make</h2>
+    <p class="section-sub">Everything is handmade, and every piece can be customised.</p>
+
+    <div class="category-grid">
+      <a href="#products" class="category-card">
+        <span class="category-icon">🕯️</span>
+        <h3>Candles</h3>
+        <p>Choose your colour and scent</p>
+      </a>
+
+      <a href="#products" class="category-card">
+        <span class="category-icon">💧</span>
+        <h3>Resin Art</h3>
+        <p>Coasters and keepsakes</p>
+      </a>
+
+      <a href="#products" class="category-card">
+        <span class="category-icon">🎨</span>
+        <h3>Paintings</h3>
+        <p>Watercolour, pastel and acrylic</p>
+      </a>
+
+      <a href="#products" class="category-card">
+        <span class="category-icon">✨</span>
+        <h3>Texture Art</h3>
+        <p>Sculpted, 3D wall art</p>
+      </a>
+
+      <a href="#products" class="category-card">
+        <span class="category-icon">💍</span>
+        <h3>Organizers</h3>
+        <p>Concrete jewellery trays</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="products" id="products">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-sub">Prices on request. Tap "Message for Price" to chat with us on Instagram.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="candles">Candles</button>
+      <button class="filter-btn" data-category="resin">Resin</button>
+      <button class="filter-btn" data-category="paintings">Paintings</button>
+      <button class="filter-btn" data-category="texture">Texture Art</button>
+      <button class="filter-btn" data-category="organizers">Organizers</button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+ <!-- ===== CUSTOM ORDER ===== -->
+  <section class="custom-order" id="custom-order">
+    <h2 class="section-title">Custom Order</h2>
+    <p class="section-sub">Tell us what you'd like and we'll make it just for you.</p>
+
+    <div class="order-wrap">
+
+      <div class="order-info">
+        <h3>How it works</h3>
+        <ol>
+          <li>Fill in the form with your idea.</li>
+          <li>We reply with the price and details.</li>
+          <li>Confirm and pay by UPI.</li>
+          <li>We make it and deliver it to you.</li>
+        </ol>
+
+        <h3>Good to know</h3>
+        <ul>
+          <li>Custom orders take 5-7 days</li>
+          <li>Payment by UPI only (no cash on delivery)</li>
+          <li>Delivery in Bangalore and Chikkamagaluru</li>
+          <li>Shipping via Blue Dart and VRL</li>
+        </ul>
+      </div>
+
+      <form class="order-form" id="order-form">
+
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="instagram">Instagram handle (optional)</label>
+        <input type="text" id="instagram" name="instagram" placeholder="@yourname">
+
+        <label for="product">What would you like?</label>
+        <select id="product" name="product" required>
+          <option value="">Choose a product</option>
+          <option>Candles</option>
+          <option>Resin Art</option>
+          <option>Painting</option>
+          <option>Texture Art</option>
+          <option>Jewellery Organizer</option>
+        </select>
+
+        <label for="colour">Preferred colour(s)</label>
+        <input type="text" id="colour" name="colour" placeholder="e.g. pastel pink and gold">
+
+        <div id="scent-box" class="hidden">
+          <label for="scent">Scent for your candle</label>
+          <input type="text" id="scent" name="scent" placeholder="e.g. vanilla, lavender">
+        </div>
+
+        <label for="city">Delivery city</label>
+        <input type="text" id="city" name="city" required>
+
+        <label for="details">Tell us more</label>
+        <textarea id="details" name="details" rows="4"
+                  placeholder="Size, design idea, occasion, date needed..."></textarea>
+
+        <button type="submit" class="btn btn-primary">Send via Instagram</button>
+        <p id="form-status" class="form-status"></p>
+        <pre id="message-preview" class="message-preview hidden"></pre>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="about-wrap">
+      <img src="images/texture-pink-roses.jpg" alt="Handmade texture art by Gemini Haul">
+
+      <div class="about-text">
+        <h2 class="section-title">About Gemini Haul</h2>
+        <p>
+          Gemini Haul is a small online brand where every piece is handmade by
+          its owner: candles, resin art, paintings, texture art and concrete
+          jewellery organizers.
+        </p>
+        <p>
+          Colours can be customised on every product, and candles can be made in
+          the scent you choose. We deliver in Bangalore and Chikkamagaluru, and
+          ship with Blue Dart and VRL.
+        </p>
+        <p>Create · Decorate · Inspire</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews">
+    <h2 class="section-title">What Customers Say</h2>
+    <p class="section-sub">Kind words from our customers.</p>
+
+    <div class="review-grid">
+      <blockquote class="review">
+        <p>"The quality is amazing! I've been using my jewellery holder for six months, and the shine and polish still look great."</p>
+        <footer>- Customer, jewellery organizer</footer>
+      </blockquote>
+
+      <blockquote class="review">
+        <p>"I'd seen Gemini Haul's work on Instagram, and one watercolour painting really caught my eye. I was hesitant to buy it because watercolours can be so expensive. But when I messaged to ask the price, it turned out to be very affordable."</p>
+        <footer>- Customer, watercolour painting</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="contact">
+    <h2>Get in Touch</h2>
+    <p>The easiest way to reach us is Instagram.</p>
+    <a href="https://ig.me/m/gemini_haul" target="_blank" rel="noopener" class="btn btn-primary">
+      Message @gemini_haul
+    </a>
+
+    <p class="footer-note">
+      Delivering in Bangalore and Chikkamagaluru · Shipping via Blue Dart and VRL<br>
+      Payment by UPI · No cash on delivery
+    </p>
+
+    <p class="copyright">© 2026 Gemini Haul · Create · Decorate · Inspire</p>
+  </footer>
+
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
